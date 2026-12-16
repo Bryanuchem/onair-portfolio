@@ -1,24 +1,15 @@
 # OnAir | Faith Okobia
 
-First-round static portfolio for local review. React, TypeScript, Vite, Tailwind, Framer Motion and WaveSurfer.
+Use Node 24. Run `npm ci` followed by `npm run dev`. Open the address printed by Vite. Run `npm run lint`, `npm test`, `npm run build` and `npm run preview` for a production check.
 
-## Local development
-Use Node.js 22.
-```sh
-npm install
-npm run dev
-```
-Open the URL printed by Vite (normally http://localhost:5173).
-Run npm run lint, npm test and npm run build before submitting changes. npm run preview serves the production build. Generate and commit package-lock.json after the first successful install, then switch CI to npm ci.
+## Portrait
+
+Place faith.jpg in public/media (preferred) or public. Run `npm run portrait` to convert it immediately. Development startup and production build also run this step. Restart Vite after changing the JPG. Sharp applies EXIF orientation and saves public/media/faith.webp at quality 90, preserving the original. With no JPG the existing WebP is used. Only the WebP goes into the production site. Commit the WebP when replacing the image.
 
 ## Content
-Edit src/content.ts. The CV is the factual source; private contact details and the original CV are intentionally excluded. Add approved portraits, audio and a redacted CV under public/media and set their paths in content.ts. Audio cards are disabled until recordings are provided. Programme artwork is original typographic placeholder artwork, not official logos. Add approved YouTube video IDs to videos. No invented links or recordings.
+
+Edit src/content.ts. The CV is public/media/Okobia Faith Wenearizia.pdf. Replace the temporary phone and social homepages before launch. Each audio sample accepts a src such as /media/intro.mp3. Replace the digital previews and add YouTube IDs when available. Programme covers are typographic placeholders.
 
 ## Deployment
-Create a Cloudflare Pages Direct Upload project named faithokobia with production branch main. Confirm name availability. Add repository secrets CLOUDFLARE_API_TOKEN (Pages edit permission) and CLOUDFLARE_ACCOUNT_ID. Set repository variable ENABLE_PAGES_DEPLOY to true only after content approval. GitHub Actions validates builds and deploys main or same-repository PR previews; external fork PRs do not deploy. No Cloudflare Git integration. Expected URL https://faithokobia.pages.dev.
 
-## Review checklist
-Approve design, copy, portrait, recordings, programme list, contact details, social links and redacted CV. Verify mobile layout, keyboard navigation, audio playback and production build before enabling deployment.
-
-## Pending supplied assets
-Copy the supplied portrait to public/media/faith.webp and the approved CV to public/media/Okobia Faith Wenearizia.pdf, then set portrait and cv in src/content.ts to their corresponding /media/ URLs. Social links and phone are placeholders until confirmed. The supplied CV contains a street address and real phone number; review before public publication.
+Use Cloudflare Pages Direct Upload with project faithokobia and production branch main. Set GitHub secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID. Enable the repository variable ENABLE_PAGES_DEPLOY only when ready to publish. The workflow builds main and pull requests. Deployment skips fork previews.

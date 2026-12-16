@@ -1,5 +1,377 @@
-import React,{useEffect,useRef,useState} from 'react'; import {createRoot} from 'react-dom/client'; import {motion,useReducedMotion} from 'framer-motion'; import WaveSurfer from 'wavesurfer.js'; import {profile,experience,samples,programmes,skills,awards,videos,type Sample} from './content'; import './style.css';
-function AudioCard({sample}:{sample:Sample}){const ref=useRef<HTMLDivElement>(null);const player=useRef<WaveSurfer|null>(null);const [playing,setPlaying]=useState(false);const [ready,setReady]=useState(false);const [error,setError]=useState(false);useEffect(()=>{if(!sample.src||!ref.current)return;const w=WaveSurfer.create({container:ref.current,url:sample.src,waveColor:'#b4a1c7',progressColor:'#e8ae42',height:42,barWidth:3,barGap:3});player.current=w;w.on('ready',()=>setReady(true));w.on('play',()=>setPlaying(true));w.on('pause',()=>setPlaying(false));w.on('finish',()=>setPlaying(false));w.on('error',()=>setError(true));return()=>{w.destroy();player.current=null}},[sample.src]);return <article className="audio"><button disabled={!ready||error} aria-label={(playing?'Pause ':'Play ')+sample.title} onClick={()=>{void player.current?.playPause()}}>{playing?'Ⅱ':'▶'}</button><div className="grow"><small>{sample.category}</small><h3>{sample.title}</h3>{sample.src?<div ref={ref}/>:<div className="placeholder-wave" aria-hidden="true">{Array.from({length:38},(_,i)=><i key={i} style={{height:8+(i*17%29)}}/>)}</div>}<small>{error?'Audio unavailable':sample.src?(ready?'Ready to listen':'Loading audio…'):'Recording to be added'}</small></div></article>}
-function Section({id,kicker,title,children}:{id:string;kicker:string;title:string;children:React.ReactNode}){const reduced=useReducedMotion();return <motion.section id={id} className="section" initial={reduced?false:{opacity:0,y:12}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:0.08}}><p className="eyebrow">{kicker}</p><h2>{title}</h2>{children}</motion.section>}
-function App(){return <><a className="skip" href="#main">Skip to content</a><header><nav className="shell"><a className="brand" href="#main">FO<span>.</span></a><div className="navlinks"><a href="#about">About</a><a href="#listen">Listen</a><a href="#work">Work</a><a href="#contact">Contact</a></div></nav></header><main id="main" className="shell"><section className="hero"><div><p className="eyebrow"><span className="dot"/> RADIO • MEDIA • STORYTELLING</p><h1>Faith<br/>Okobia<span>.</span></h1><p className="lead">A voice for stories that matter.</p><p>{profile.role}. First Class Mass Communication graduate.</p><div className="actions"><a className="primary" href="#listen">Explore my work ↗</a><a className="secondary" href="#about">Get to know me</a></div></div><div className="portrait">{profile.portrait?<img src={profile.portrait} alt="Faith Okobia"/>:<><div className="monogram" aria-hidden="true">FO</div><small>Portrait to be added</small></>}<div className="portrait-tag">ON AIR <span className="dot"/></div></div></section><div className="ticker"><span>RADIO PRESENTATION</span><span>✦</span><span>PROGRAMME COORDINATION</span><span>✦</span><span>MEDIA PRODUCTION</span></div><Section id="about" kicker="01 / ABOUT" title="Behind the microphone"><div className="split"><p className="bodycopy">{profile.bio}</p><aside className="panel"><p className="eyebrow">CURRENTLY</p><h3>On air at Sleek FM</h3><p>Radio presentation and programme coordination</p><p className="muted">Since June 2025</p></aside></div></Section><Section id="listen" kicker="02 / AUDIO" title="Listen to my work"><p className="muted">A selection of broadcast and voice work. Recordings will be added after approval.</p><div className="cards">{samples.map(s=><AudioCard key={s.title} sample={s}/>)}</div></Section><Section id="work" kicker="03 / PROGRAMMES" title="Stories on air"><div className="cards">{programmes.map((p,i)=><article className="programme" key={p.title}><div className={'art art'+i}><span>{p.label}</span><strong>{p.title}</strong><small>PROGRAMME SHOWCASE</small></div><p>{p.description}</p></article>)}</div></Section><Section id="digital" kicker="04 / DIGITAL MEDIA" title="Beyond the studio"><div className="cards">{['Video & media production','Social media content','Scripts & editorial work'].map(t=><article className="panel" key={t}><h3>{t}</h3><p className="muted">Selected work to be added.</p></article>)}{videos.map(v=><iframe key={v.youtubeId} title={v.title} loading="lazy" allowFullScreen src={'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v.youtubeId)}/>)}</div></Section><Section id="experience" kicker="05 / EXPERIENCE" title="My journey"><div className="timeline">{experience.map(e=><article key={e.role}><small>{e.date}</small><h3>{e.role}</h3><p className="accent">{e.place}</p><ul>{e.details.map(d=><li key={d}>{d}</li>)}</ul></article>)}</div><div className="skills">{skills.map(s=><span key={s}>{s}</span>)}</div></Section><Section id="education" kicker="06 / EDUCATION & AWARDS" title="Learning and recognition"><div className="cards"><article className="panel"><p className="eyebrow">2021 – 2025</p><h3>Mass Communication</h3><p>Clifford University</p><strong className="accent">First Class Honours</strong></article><article className="panel"><h3>Recognition</h3>{awards.map(a=><p key={a}>✦ {a}</p>)}</article></div></Section><Section id="contact" kicker="07 / CONTACT" title="Let's connect."><p>For broadcasting, media and professional opportunities.</p>{profile.email?<a className="primary" href={'mailto:'+profile.email}>Email me</a>:<p className="muted">Contact details pending approval.</p>}<div className="actions">{profile.socials.map(s=><a key={s.label} className="secondary" href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>)}</div><p className="muted">Phone: {profile.phone} (placeholder)</p>{profile.cv&&<a className="secondary" href={profile.cv} download>Download CV</a>}</Section></main><footer className="shell"><strong>Faith Okobia.</strong><span>Radio • Media • Storytelling</span></footer></>}
-createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+import { StrictMode, useEffect, useRef, useState, type ReactNode } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  AudioLines,
+  BriefcaseBusiness,
+  Check,
+  Download,
+  GraduationCap,
+  Headphones,
+  Instagram,
+  Linkedin,
+  Mail,
+  Music2,
+  Pause,
+  Phone,
+  Play,
+  Settings,
+  Trophy,
+} from "lucide-react";
+import { motion, MotionConfig } from "framer-motion";
+import WaveSurfer from "wavesurfer.js";
+import {
+  profile as p,
+  experience,
+  skills,
+  awards,
+  interests,
+  samples,
+  programmes,
+  media,
+  videos,
+  type Sample,
+} from "./content";
+import "@fontsource/barlow-condensed/latin-700.css";
+import "@fontsource/roboto-condensed/latin-400.css";
+import "@fontsource/roboto-condensed/latin-700.css";
+import "@fontsource/caveat/latin-400.css";
+import "./style.css";
+
+function Sweep() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="sweep"
+      viewBox="0 0 400 140"
+      preserveAspectRatio="none"
+    >
+      <path fill="#542086" d="M0 100 Q165 160 400 25V140H0Z" />
+      <path fill="#ffbf21" d="M0 103 Q200 165 400 0V140H0Z" />
+      <path fill="#140c33" d="M0 104 C195 165 275 72 400 49V140H0Z" />
+    </svg>
+  );
+}
+function Links({ compact = false }) {
+  return (
+    <div className="links">
+      <a href={"mailto:" + p.email}>
+        <Mail />
+        {p.email}
+      </a>
+      <a href={"tel:" + p.phone}>
+        <Phone />
+        {p.phone}
+      </a>
+      {p.socials.map(({ url, label }, i) => {
+        const Icon = [Instagram, Linkedin, Music2][i];
+        return compact && i !== 1 ? null : (
+          <a key={label} href={url} target="_blank" rel="noopener noreferrer">
+            <Icon />
+            {url.slice(8)}
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+function Cover() {
+  return (
+    <header id="home" className="cover">
+      <img
+        fetchPriority="high"
+        src={p.portrait}
+        alt="Faith Okobia at a studio microphone wearing headphones"
+      />
+      <div className="motto">
+        <AudioLines /> Inform ・ Engage ・ Entertain
+      </div>
+      <h1>
+        Radio Presenter <strong>Portfolio</strong>
+        <small>Professional | Creative | Impactful</small>
+      </h1>
+      <Sweep />
+      <div className="byline">
+        <div>
+          <b>{p.name}</b>On-Air Personality
+        </div>
+        <Links compact />
+      </div>
+    </header>
+  );
+}
+function Page({
+  id,
+  n,
+  title,
+  children,
+}: {
+  id: string;
+  n: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <motion.section
+      id={id}
+      initial={{ y: 8 }}
+      whileInView={{ y: 0 }}
+      viewport={{ once: true }}
+    >
+      <h2>
+        <span>{n}</span>
+        {title}
+      </h2>
+      {children}
+    </motion.section>
+  );
+}
+function Checks({ list }: { list: string[] }) {
+  return (
+    <ul>
+      {list.map((item) => (
+        <li key={item}>
+          <Check />
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+function AudioRow({ sample }: { sample: Sample }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const wave = useRef<WaveSurfer | null>(null);
+  const [status, set] = useState("Preview");
+  useEffect(() => {
+    if (!ref.current || !sample.src) return;
+    const w = WaveSurfer.create({
+      container: ref.current,
+      url: sample.src,
+      height: 30,
+      barWidth: 2,
+      waveColor: "#241248",
+      progressColor: "#bf7500",
+    });
+    wave.current = w;
+    const pause = () => w.pause();
+    w.on("ready", () => set("Play"));
+    w.on("play", () => set("Pause"));
+    w.on("pause", () => set("Play"));
+    w.on("error", () => set("Unavailable"));
+    document.addEventListener("pause-tracks", pause);
+    return () => {
+      document.removeEventListener("pause-tracks", pause);
+      w.destroy();
+      wave.current = null;
+    };
+  }, [sample.src]);
+  const Icon = status === "Pause" ? Pause : Play;
+  return (
+    <div className="track">
+      <button
+        disabled={!["Play", "Pause"].includes(status)}
+        aria-label={status + " " + sample.title}
+        onClick={() => {
+          if (status === "Play")
+            document.dispatchEvent(new Event("pause-tracks"));
+          void wave.current?.playPause().catch(() => set("Unavailable"));
+        }}
+      >
+        <Icon fill="currentColor" />
+      </button>
+      <div className="min-w-0 grow">
+        <b>{sample.title}</b>
+        {sample.src ? (
+          <div ref={ref} />
+        ) : (
+          <div className="bars" aria-hidden="true">
+            {Array.from({ length: 62 }, (_, i) => (
+              <i
+                key={i}
+                style={{
+                  height:
+                    10 +
+                    Math.abs(
+                      Math.sin(i * 43 + sample.title.length) *
+                        Math.cos(i * 0.19),
+                    ) *
+                      85 +
+                    "%",
+                }}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+      <small>
+        {sample.src ? (status === "Preview" ? "Loading" : status) : "–:––"}
+      </small>
+    </div>
+  );
+}
+function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <main>
+        <Cover />
+        <Page n="01" id="about" title="About Me">
+          <div className="bio">
+            <div>
+              <p>{p.bio}</p>
+              <p>
+                I also write news, record public service announcements and help
+                keep the station on air when schedules change.
+              </p>
+              <h3>My Key Interests</h3>
+              <Checks list={interests} />
+            </div>
+            <img src={p.portrait} alt="" />
+          </div>
+          <div className="box">
+            <BriefcaseBusiness />
+            <div>
+              <b>Experience Highlights</b>On air at Sleek 101.9 FM since June
+              2025
+            </div>
+          </div>
+        </Page>
+        <Page n="02" id="audio" title="Audio Samples">
+          <p>
+            <b>Listen to some of my work</b> Recordings coming soon.
+          </p>
+          {samples.map((s) => (
+            <AudioRow key={s.title} sample={s} />
+          ))}
+          <a className="band" href="#programmes">
+            <Headphones />
+            Explore my programmes ↓
+          </a>
+        </Page>
+        <Page n="03" id="programmes" title="Programmes I’ve Worked On">
+          {programmes.map((show, i) => (
+            <article key={show.title}>
+              <div aria-hidden="true" className={"logo logo" + i}>
+                {i === 0 ? (
+                  <>
+                    THE{" "}
+                    <em>
+                      BAD
+                      <br />
+                      MEDICINE
+                    </em>{" "}
+                    SHOW
+                  </>
+                ) : (
+                  <>
+                    Voice of
+                    <br />
+                    Clifford
+                  </>
+                )}
+              </div>
+              <div>
+                <h3>{show.title}</h3>
+                {show.description}
+              </div>
+            </article>
+          ))}
+        </Page>
+        <Page n="04" id="digital" title="Digital Media & Content Creation">
+          <p>
+            Beyond radio, I write, edit and produce content for digital
+            audiences.
+          </p>
+          <div className="tiles">
+            {media.map((label, i) => (
+              <figure key={label}>
+                <img
+                  loading="lazy"
+                  src={
+                    [
+                      p.portrait,
+                      "/media/desk.webp",
+                      "/media/social.webp",
+                      "/media/script.webp",
+                    ][i]
+                  }
+                  alt=""
+                />
+                {i === 0 && <Play aria-hidden="true" fill="white" />}
+                <figcaption>{label}</figcaption>
+              </figure>
+            ))}
+          </div>
+          {videos.map((v) => (
+            <iframe
+              key={v.youtubeId}
+              title={v.title}
+              loading="lazy"
+              allowFullScreen
+              src={
+                "https://www.youtube-nocookie.com/embed/" +
+                encodeURIComponent(v.youtubeId)
+              }
+            />
+          ))}
+          {!videos.length && (
+            <small>Sample previews · Full work coming soon</small>
+          )}
+        </Page>
+        <Page n="05" id="experience" title="Professional Experience">
+          {experience.map((e) => (
+            <div className="job" key={e.role}>
+              <b>
+                {e.role} · {e.place}
+              </b>
+              <small>{e.date}</small>
+              <p>{e.details[0]}</p>
+            </div>
+          ))}
+          <div className="skills">
+            <h3>
+              <Settings /> Skills
+            </h3>
+            <Checks list={skills} />
+          </div>
+        </Page>
+        <Page n="06" id="education" title="Education & Achievements">
+          <div className="box">
+            <GraduationCap />
+            <div>
+              <h3>Education</h3>
+              <b>Bachelor’s Degree in Mass Communication</b>First Class Honours,
+              Clifford University
+              <br />
+              2021 – 2025
+            </div>
+          </div>
+          <div className="box">
+            <Trophy color="#ca8100" />
+            <div>
+              <h3>Achievements</h3>
+              <Checks list={awards} />
+            </div>
+          </div>
+          <a
+            className="band"
+            href={p.cv}
+            download="Okobia Faith Wenearizia.pdf"
+          >
+            <Download />
+            Download my CV
+          </a>
+        </Page>
+        <footer id="contact">
+          <h2>Let’s Connect!</h2>
+          <Links />
+          <Sweep />
+          <div className="motto">Inform ・ Engage ・ Entertain</div>
+        </footer>
+      </main>
+    </MotionConfig>
+  );
+}
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
