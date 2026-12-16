@@ -21,4 +21,4 @@ Create a Cloudflare Pages Direct Upload project named faithokobia with productio
 Approve design, copy, portrait, recordings, programme list, contact details, social links and redacted CV. Verify mobile layout, keyboard navigation, audio playback and production build before enabling deployment.
 
 ## Pending supplied assets
-Copy the supplied portrait to public/media/faith.webp and the approved CV to public/media/faith-cv.pdf, then set portrait and cv in src/content.ts to their corresponding /media/ URLs. Social links and phone are placeholders until confirmed. The supplied CV contains a street address and real phone number; review before public publication.
+Copy the supplied portrait to public/media/faith.webp and the approved CV to public/media/Okobia Faith Wenearizia.pdf, then set portrait and cv in src/content.ts to their corresponding /media/ URLs. Social links and phone are placeholders until confirmed. The supplied CV contains a street address and real phone number; review before public publication.
