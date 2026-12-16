@@ -712,13 +712,6 @@ footer .sweep {
     padding: 8px;
   }
 }
-@media (min-width: 1240px) {
-  main {
-    --col: 4;
-    max-width: 1680px;
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
 #education .box {
   font-size: 0.96em;
   padding: 0.9em 0.7em;

@@ -7,10 +7,8 @@ import {
   Download,
   GraduationCap,
   Headphones,
-  Instagram,
-  Linkedin,
+  ArrowUpRight,
   Mail,
-  Music2,
   Pause,
   Phone,
   Play,
@@ -35,7 +33,13 @@ import "@fontsource/barlow-condensed/latin-700.css";
 import "@fontsource/roboto-condensed/latin-400.css";
 import "@fontsource/roboto-condensed/latin-700.css";
 import "@fontsource/caveat/latin-400.css";
+import {
+  faInstagram,
+  faLinkedin,
+  faTiktok,
+} from "@fortawesome/free-brands-svg-icons";
 import "./style.css";
+import "./desktop.css";
 
 function Sweep({ closing = false } = {}) {
   return (
@@ -73,11 +77,18 @@ function Links({ compact = false }) {
         {p.phone}
       </a>
       {p.socials.map(({ url, label }, i) => {
-        const Icon = [Instagram, Linkedin, Music2][i];
+        const [width, height, , , path] = [faInstagram, faLinkedin, faTiktok][i]
+          .icon;
         return compact && i !== 1 ? null : (
           <a key={label} href={url} target="_blank" rel="noopener noreferrer">
-            <Icon />
-            {url.slice(8)}
+            <svg
+              viewBox={`0 0 ${width} ${height}`}
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d={String(path)} />
+            </svg>
+            {label}
           </a>
         );
       })}
@@ -95,7 +106,33 @@ function Cover() {
       <div className="motto">
         <AudioLines /> Inform • Engage • Entertain
       </div>
-      <h1>
+      <div className="intro desktop">
+        <p>
+          <AudioLines /> Sleek 101.9 FM
+        </p>
+        <h1>
+          Faith <span>Okobia</span>
+        </h1>
+        <h3>Radio presenter & programme coordinator</h3>
+        <div className="buttons">
+          <a href="#audio">
+            <Headphones /> Listen to samples
+          </a>
+          <a href={p.cv} download>
+            <Download /> Download CV
+          </a>
+        </div>
+      </div>
+      <svg
+        className="desktop arc"
+        viewBox="0 0 1440 110"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M0 30 Q600 170 1440 0V110H0Z" fill="#ffbf21" />
+        <path d="M0 30 Q600 180 1440 35V110H0Z" fill="#faf9ff" />
+      </svg>
+      <h1 className="mobileTitle">
         Radio Presenter <strong>Portfolio</strong>
         <small>Professional | Creative | Impactful</small>
       </h1>
@@ -150,6 +187,7 @@ function Checks({ list }: { list: string[] }) {
 function AudioRow({ sample }: { sample: Sample }) {
   const ref = useRef<HTMLDivElement>(null);
   const wave = useRef<WaveSurfer | null>(null);
+  const [seconds, setSeconds] = useState(0);
   const [status, set] = useState("Preview");
   useEffect(() => {
     if (!ref.current || !sample.src) return;
@@ -163,7 +201,17 @@ function AudioRow({ sample }: { sample: Sample }) {
     });
     wave.current = w;
     const pause = () => w.pause();
-    w.on("ready", () => set("Play"));
+    w.on("ready", (duration) => {
+      set("Play");
+      setSeconds(Math.round(duration));
+    });
+    w.on("timeupdate", (time) =>
+      setSeconds(Math.max(0, Math.ceil(w.getDuration() - time))),
+    );
+    w.on("finish", () => {
+      w.seekTo(0);
+      set("Play");
+    });
     w.on("play", () => set("Pause"));
     w.on("pause", () => set("Play"));
     w.on("error", () => set("Unavailable"));
@@ -216,7 +264,13 @@ function AudioRow({ sample }: { sample: Sample }) {
         )}
       </div>
       <small>
-        {sample.src ? (status === "Preview" ? "Loading" : status) : "–:––"}
+        {sample.src
+          ? status === "Unavailable"
+            ? "Error"
+            : status === "Preview"
+              ? "…"
+              : "0:" + String(seconds).padStart(2, "0")
+          : "–:––"}
       </small>
     </div>
   );
@@ -224,6 +278,20 @@ function AudioRow({ sample }: { sample: Sample }) {
 function App() {
   return (
     <MotionConfig reducedMotion="user">
+      <nav className="desktop">
+        <a className="wordmark" href="#home">
+          <AudioLines />
+          Faith Okobia
+        </a>
+        <a href="#about">About</a>
+        <a href="#audio">Audio</a>
+        <a href="#programmes">Programmes</a>
+        <a href="#digital">Media</a>
+        <a href="#experience">Experience</a>
+        <a className="contactButton" href="#contact">
+          Get in touch <ArrowUpRight />
+        </a>
+      </nav>
       <main>
         <Cover />
         <Page n="01" id="about" title="About Me">
@@ -250,18 +318,16 @@ function App() {
           </div>
         </Page>
         <Page n="02" id="audio" title="Audio Samples">
-          <p>
-            <b>Listen to some of my work</b>
-          </p>
+          <p>Synthetic voice demos · 5 seconds each</p>
           {samples.map((s) => (
             <AudioRow key={s.title} sample={s} />
           ))}
           <a className="band" href="#programmes">
             <Headphones />
             <span>
-              Recordings coming soon
+              Studio recordings coming soon
               <br />
-              Explore my programmes ↓
+              Explore my programmes →
             </span>
           </a>
         </Page>

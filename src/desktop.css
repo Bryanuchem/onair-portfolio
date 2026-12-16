@@ -1,0 +1,359 @@
+.desktop {
+  display: none;
+}
+.track button:enabled {
+  cursor: pointer;
+}
+.track button:enabled:hover {
+  background: #6733a4;
+}
+.track button:disabled {
+  opacity: 0.55;
+}
+@media (min-width: 960px) {
+  :root {
+    --gutter: max(5.5vw, (100vw - 1230px)/2);
+    background: #faf9ff;
+  }
+  .desktop {
+    display: flex;
+  }
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #100b29;
+    color: white;
+    align-items: center;
+    gap: clamp(18px, 2.4vw, 42px);
+    padding: 0 var(--gutter);
+    height: 78px;
+    border-bottom: 1px solid #ffffff20;
+    font-size: 17px;
+  }
+  nav a,
+  .buttons a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  nav a:hover,
+  .buttons a:hover {
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .wordmark {
+    margin-right: auto;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: -0.6px;
+  }
+  .wordmark svg {
+    color: var(--gold);
+    width: 36px;
+    height: 36px;
+  }
+  .contactButton {
+    border: 1px solid #ffffff70;
+    border-radius: 30px;
+    padding: 9px 17px;
+  }
+  .contactButton svg {
+    width: 18px;
+  }
+  main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding: 0;
+    max-width: none;
+  }
+  main > * {
+    background: none;
+    box-shadow: none;
+    font-size: 18px;
+    scroll-margin-top: 78px;
+    container-type: normal;
+    overflow: visible;
+  }
+  main > section,
+  main > #digital,
+  main > #experience,
+  main > #education,
+  main > #audio,
+  main > #programmes {
+    padding: 65px var(--gutter);
+    gap: 18px;
+  }
+  .cover,
+  #about,
+  #digital,
+  footer {
+    grid-column: 1/-1;
+    aspect-ratio: auto;
+  }
+  .cover {
+    height: clamp(540px, 45vw, 690px);
+    background: #100b29;
+    overflow: hidden;
+  }
+  .cover :is(.mobileTitle, .motto, .byline, .sweep),
+  #about:before,
+  .bio img,
+  footer .sweep,
+  footer .motto {
+    display: none;
+  }
+  .cover img {
+    inset: 0 0 0 auto;
+    width: 55%;
+    height: 100%;
+    object-position: center 32%;
+    mask-image: linear-gradient(90deg, transparent, #000 36%);
+  }
+  .cover:before {
+    background: linear-gradient(0deg, #100b29b0, transparent 30%);
+    height: 100%;
+  }
+  .intro {
+    position: absolute;
+    left: var(--gutter);
+    top: 44%;
+    transform: translateY(-50%);
+    flex-direction: column;
+    align-items: start;
+  }
+  .intro p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: var(--gold);
+    font-size: 16px;
+    text-transform: uppercase;
+  }
+  .intro p svg {
+    width: 44px;
+    height: 38px;
+  }
+  .cover .intro h1 {
+    position: static;
+    font: 700 clamp(100px, 9.6vw, 160px)/0.85 "Barlow Condensed";
+    text-transform: uppercase;
+    letter-spacing: -0.025em;
+    margin: 14px 0 24px;
+    text-shadow: none;
+  }
+  .intro h1 span {
+    color: var(--gold);
+  }
+  .intro h3 {
+    font-size: clamp(22px, 2vw, 32px);
+    font-weight: 400;
+  }
+  .buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+  }
+  .buttons a {
+    border: 1px solid #ffffff70;
+    padding: 14px 23px;
+    border-radius: 30px;
+    font-weight: bold;
+  }
+  .buttons a:first-child {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+  }
+  .buttons a:first-child:hover {
+    background: #ffd86e;
+  }
+  .buttons svg {
+    width: 20px;
+  }
+  .arc {
+    position: absolute;
+    bottom: -1px;
+    width: 100%;
+    height: 15%;
+  }
+  main h2 {
+    font-size: clamp(32px, 2.75vw, 46px);
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+  }
+  main h2 span {
+    font-size: 20px;
+    padding: 6px 11px;
+  }
+  main #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 7%;
+    padding-top: 40px;
+  }
+  #about h2 {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .bio,
+  .bio > div {
+    display: contents;
+  }
+  .bio p {
+    font-size: 20px;
+    line-height: 1.55;
+    margin: 0;
+    grid-column: 1;
+  }
+  .bio h3,
+  .bio ul {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    margin: 0;
+  }
+  .bio ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 14px;
+    padding-top: 38px;
+  }
+  #about .box {
+    grid-row: 3;
+    grid-column: 2;
+    border-radius: 12px;
+    background: #ece7f9;
+  }
+  #about .box b {
+    display: none;
+  }
+  main #audio,
+  main #programmes {
+    background: #efecf9;
+  }
+  main #audio,
+  main #experience {
+    padding-right: 3vw;
+  }
+  main #programmes,
+  main #education {
+    padding-left: 3vw;
+  }
+  #audio p {
+    margin: 0;
+  }
+  .track {
+    background: white;
+    padding: 14px 18px;
+    min-height: 84px;
+    border-radius: 12px;
+  }
+  .track small {
+    align-self: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .band {
+    margin: 0;
+  }
+  .band br {
+    display: block;
+  }
+  .band span {
+    display: block;
+  }
+  article {
+    gap: 24px;
+    padding: 14px 0;
+    line-height: 1.45;
+  }
+  .logo {
+    flex: 0 0 112px;
+    height: 96px;
+  }
+  #digital h2 {
+    font-size: clamp(32px, 2.75vw, 46px);
+  }
+  #digital .tiles {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+  #digital figure img {
+    aspect-ratio: 1.5;
+  }
+  #digital p {
+    margin-top: -18px;
+  }
+  #experience,
+  #education {
+    border-top: 1px solid #ddd7ee;
+  }
+  .job {
+    line-height: 1.55;
+  }
+  .skills {
+    padding: 20px;
+  }
+  .skills ul {
+    padding: 0;
+    columns: 2;
+  }
+  .skills li {
+    padding: 0.3em 0;
+  }
+  #education .box {
+    font-size: 18px;
+    padding: 22px;
+  }
+  blockquote {
+    padding: 28px;
+  }
+  footer {
+    background: #0d0a20;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 70px var(--gutter);
+    overflow: hidden;
+  }
+  footer:before {
+    inset: 0;
+    opacity: 0.3;
+  }
+  footer:after {
+    inset: 0 var(--gutter) 0 auto;
+    width: 350px;
+    mask-image: linear-gradient(
+      90deg,
+      transparent 60%,
+      black 66%,
+      black 90%,
+      transparent
+    );
+  }
+  footer h2 {
+    font-size: 76px;
+    transform: rotate(-4deg);
+    width: fit-content;
+    margin: 0 0 50px;
+  }
+  .contactLinks {
+    position: static;
+    font-size: 19px;
+    text-shadow: none;
+    max-width: 70%;
+  }
+  footer .links {
+    display: flex;
+    gap: 18px 30px;
+    flex-wrap: wrap;
+  }
+  .contactLinks > a {
+    margin-top: 24px;
+    color: var(--gold);
+    width: fit-content;
+  }
+}

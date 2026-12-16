@@ -39,11 +39,27 @@ export const experience = [
   },
 ];
 export const samples: Sample[] = [
-  { title: "Programme Intro · Bad Medicine", category: "Radio" },
-  { title: "Entertainment · Co-hosting", category: "Radio" },
-  { title: "Health Discussion · Guest Interview", category: "Interview" },
-  { title: "Public Service Announcement", category: "Voice work" },
-  { title: "News Reading", category: "Broadcast" },
+  {
+    src: "/audio/demo-1.wav",
+    title: "Programme Intro · Bad Medicine",
+    category: "Radio",
+  },
+  {
+    src: "/audio/demo-2.wav",
+    title: "Entertainment · Co-hosting",
+    category: "Radio",
+  },
+  {
+    src: "/audio/demo-3.wav",
+    title: "Health Discussion · Guest Interview",
+    category: "Interview",
+  },
+  {
+    src: "/audio/demo-4.wav",
+    title: "Public Service Announcement",
+    category: "Voice work",
+  },
+  { src: "/audio/demo-5.wav", title: "News Reading", category: "Broadcast" },
 ];
 export const programmes = [
   {
