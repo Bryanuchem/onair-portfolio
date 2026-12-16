@@ -12,72 +12,71 @@ export const profile = {
     { label: "LinkedIn", url: "https://linkedin.com" },
     { label: "TikTok", url: "https://tiktok.com" },
   ],
-  bio: "I present radio programmes at Sleek 101.9 FM, where I write scripts, interview guests and coordinate presenters. On Bad Medicine, I talk with health professionals about questions listeners have about their health.",
+  bio: "I’m a radio presenter and Mass Communication graduate. At Sleek FM, I plan programmes, write scripts and interview guests.",
 };
 export const experience = [
   {
-    role: "On-Air Personality / Temporary OAP Coordinator",
+    role: "Temporary OAP Coordinator",
     place: "Sleek FM",
-    date: "June 2025 – Present",
     details: [
-      "Present and coordinate radio programmes, plan content, write news and scripts, and interview guests.",
-      "Coordinate presenters and schedules, communicate operational needs and maintain programme continuity.",
-      "Host Bad Medicine and contribute to public-service announcements and jingles.",
+      "Coordinate presenters and schedules",
+      "Plan live shows and interview guests",
+      "Write news and scripts for broadcast",
+    ],
+  },
+  {
+    role: "Media Coordinator",
+    place: "Clifford University",
+    details: [
+      "Managed social media for NAAS",
+      "Wrote and hosted Voice of Clifford",
     ],
   },
   {
     role: "Industrial Trainee",
     place: "Sleek FM",
-    date: "May – October 2024",
-    details: [
-      "Completed two university industrial training placements.",
-      "Co-hosted entertainment programmes, cast news and supported production.",
-    ],
-  },
-  {
-    role: "Media Coordinator, Script Writer, Editor & Host",
-    place: "Clifford University",
-    date: "Campus media",
-    details: [
-      "Coordinated media and social media for the Nigeria Association of Adventist Students.",
-      "Wrote, edited and hosted Voice of Clifford.",
-    ],
+    details: ["Co-hosted entertainment shows and read the news"],
   },
 ];
 export const samples: Sample[] = [
-  { title: "Bad Medicine", category: "Health programme" },
-  { title: "News reading", category: "Broadcast journalism" },
-  { title: "Entertainment presentation", category: "On-air presentation" },
-  { title: "Public-service announcement", category: "Voice work" },
+  { title: "Programme Intro · Bad Medicine", category: "Radio" },
+  { title: "Entertainment · Co-hosting", category: "Radio" },
+  { title: "Health Discussion · Guest Interview", category: "Interview" },
+  { title: "Public Service Announcement", category: "Voice work" },
+  { title: "News Reading", category: "Broadcast" },
 ];
 export const programmes = [
   {
     title: "Bad Medicine",
-    label: "Health awareness",
     description:
-      "Conversations with health professionals, bringing health information to radio audiences.",
+      "I interview health professionals about everyday concerns on Sleek FM.",
   },
   {
     title: "Voice of Clifford",
-    label: "Campus media",
-    description: "Student-focused content, writing, editing and hosting.",
+    description:
+      "I wrote, edited and hosted stories for the university community.",
+  },
+  {
+    title: "Entertainment Shows",
+    description:
+      "I co-hosted entertainment programmes during my placements at Sleek FM.",
+  },
+  {
+    title: "Sleek FM News",
+    description: "I’ve read news bulletins and written scripts for broadcast.",
   },
 ];
 export const skills = [
-  "Radio presentation",
-  "Programme coordination",
-  "News & script writing",
-  "Interviewing",
-  "Public speaking",
-  "Media production",
-  "Social media management",
-  "Research",
+  "Radio presentation & broadcasting",
+  "Scriptwriting & research",
+  "Interviews & public speaking",
   "Editing & proofreading",
-  "Organisation & time management",
+  "Media production & social media",
+  "Programme coordination & teamwork",
 ];
 export const awards = [
-  "Best Graduating Student, Faculty of Management Science, Clifford University (2025)",
-  "NAAS Award for Media Coordinator, Nigeria Association of Adventist Students (2025)",
+  "Best Graduating Student, Faculty of Management Science",
+  "NAAS Award for Media Coordinator",
 ];
 export const videos: { title: string; youtubeId: string }[] = [];
 

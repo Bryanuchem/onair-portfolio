@@ -37,7 +37,7 @@ import "@fontsource/roboto-condensed/latin-700.css";
 import "@fontsource/caveat/latin-400.css";
 import "./style.css";
 
-function Sweep() {
+function Sweep({ closing = false } = {}) {
   return (
     <svg
       aria-hidden="true"
@@ -45,9 +45,19 @@ function Sweep() {
       viewBox="0 0 400 140"
       preserveAspectRatio="none"
     >
-      <path fill="#542086" d="M0 100 Q165 160 400 25V140H0Z" />
-      <path fill="#ffbf21" d="M0 103 Q200 165 400 0V140H0Z" />
-      <path fill="#140c33" d="M0 104 C195 165 275 72 400 49V140H0Z" />
+      {closing ? (
+        <>
+          <path fill="#ffbf21" d="M0 81 C95 41 265 111 400 0V140H0Z" />
+          <path fill="#441873" d="M0 122 Q180 80 400 48V140H0Z" />
+          <path fill="#140c33" d="M0 116 C130 29 265 130 400 90V140H0Z" />
+        </>
+      ) : (
+        <>
+          <path fill="#542086" d="M0 100 Q165 160 400 25V140H0Z" />
+          <path fill="#ffbf21" d="M0 103 Q200 165 400 0V140H0Z" />
+          <path fill="#140c33" d="M0 104 C195 165 275 72 400 49V140H0Z" />
+        </>
+      )}
     </svg>
   );
 }
@@ -83,7 +93,7 @@ function Cover() {
         alt="Faith Okobia at a studio microphone wearing headphones"
       />
       <div className="motto">
-        <AudioLines /> Inform ・ Engage ・ Entertain
+        <AudioLines /> Inform • Engage • Entertain
       </div>
       <h1>
         Radio Presenter <strong>Portfolio</strong>
@@ -92,7 +102,7 @@ function Cover() {
       <Sweep />
       <div className="byline">
         <div>
-          <b>{p.name}</b>On-Air Personality
+          <b>{p.name}</b>Radio Presenter | On-Air Personality
         </div>
         <Links compact />
       </div>
@@ -113,7 +123,7 @@ function Page({
   return (
     <motion.section
       id={id}
-      initial={{ y: 8 }}
+      initial={{ y: 4 }}
       whileInView={{ y: 0 }}
       viewport={{ once: true }}
     >
@@ -166,7 +176,10 @@ function AudioRow({ sample }: { sample: Sample }) {
   }, [sample.src]);
   const Icon = status === "Pause" ? Pause : Play;
   return (
-    <div className="track">
+    <div
+      className="track"
+      title={sample.src ? sample.category : "Recording coming soon"}
+    >
       <button
         disabled={!["Play", "Pause"].includes(status)}
         aria-label={status + " " + sample.title}
@@ -218,8 +231,8 @@ function App() {
             <div>
               <p>{p.bio}</p>
               <p>
-                I also write news, record public service announcements and help
-                keep the station on air when schedules change.
+                On Bad Medicine, I ask health professionals the questions
+                listeners have about their daily lives.
               </p>
               <h3>My Key Interests</h3>
               <Checks list={interests} />
@@ -229,44 +242,54 @@ function App() {
           <div className="box">
             <BriefcaseBusiness />
             <div>
-              <b>Experience Highlights</b>On air at Sleek 101.9 FM since June
-              2025
+              <b>Experience Highlights</b>
+              <strong>Sleek 101.9 FM</strong>
+              <br />
+              On air since June 2025
             </div>
           </div>
         </Page>
         <Page n="02" id="audio" title="Audio Samples">
           <p>
-            <b>Listen to some of my work</b> Recordings coming soon.
+            <b>Listen to some of my work</b>
           </p>
           {samples.map((s) => (
             <AudioRow key={s.title} sample={s} />
           ))}
           <a className="band" href="#programmes">
             <Headphones />
-            Explore my programmes ↓
+            <span>
+              Recordings coming soon
+              <br />
+              Explore my programmes ↓
+            </span>
           </a>
         </Page>
         <Page n="03" id="programmes" title="Programmes I’ve Worked On">
           {programmes.map((show, i) => (
             <article key={show.title}>
               <div aria-hidden="true" className={"logo logo" + i}>
-                {i === 0 ? (
-                  <>
-                    THE{" "}
-                    <em>
-                      BAD
+                {
+                  [
+                    <>
+                      THE<em>BAD</em>
+                      <strong>MEDICINE</strong>SHOW
+                    </>,
+                    <>
+                      Voice of
                       <br />
-                      MEDICINE
-                    </em>{" "}
-                    SHOW
-                  </>
-                ) : (
-                  <>
-                    Voice of
-                    <br />
-                    Clifford
-                  </>
-                )}
+                      Clifford
+                    </>,
+                    <>
+                      ON
+                      <br />
+                      AIR
+                    </>,
+                    <>
+                      Sleek<em>FM NEWS</em>
+                    </>,
+                  ][i]
+                }
               </div>
               <div>
                 <h3>{show.title}</h3>
@@ -276,10 +299,7 @@ function App() {
           ))}
         </Page>
         <Page n="04" id="digital" title="Digital Media & Content Creation">
-          <p>
-            Beyond radio, I write, edit and produce content for digital
-            audiences.
-          </p>
+          <p>Beyond radio, I create digital content.</p>
           <div className="tiles">
             {media.map((label, i) => (
               <figure key={label}>
@@ -312,18 +332,18 @@ function App() {
               }
             />
           ))}
-          {!videos.length && (
-            <small>Sample previews · Full work coming soon</small>
-          )}
         </Page>
         <Page n="05" id="experience" title="Professional Experience">
-          {experience.map((e) => (
-            <div className="job" key={e.role}>
+          {experience.slice(0, 2).map((e) => (
+            <div key={e.role} className="job">
               <b>
                 {e.role} · {e.place}
               </b>
-              <small>{e.date}</small>
-              <p>{e.details[0]}</p>
+              <ul>
+                {e.details.map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
             </div>
           ))}
           <div className="skills">
@@ -338,8 +358,7 @@ function App() {
             <GraduationCap />
             <div>
               <h3>Education</h3>
-              <b>Bachelor’s Degree in Mass Communication</b>First Class Honours,
-              Clifford University
+              <b>Mass Communication</b>First Class, Clifford University
               <br />
               2021 – 2025
             </div>
@@ -351,20 +370,25 @@ function App() {
               <Checks list={awards} />
             </div>
           </div>
-          <a
-            className="band"
-            href={p.cv}
-            download="Okobia Faith Wenearizia.pdf"
-          >
-            <Download />
-            Download my CV
-          </a>
+          <blockquote>
+            I believe in the power
+            <br />
+            of media to inform, inspire
+            <br />
+            and bring people together.
+          </blockquote>
         </Page>
         <footer id="contact">
           <h2>Let’s Connect!</h2>
-          <Links />
-          <Sweep />
-          <div className="motto">Inform ・ Engage ・ Entertain</div>
+          <div className="contactLinks">
+            <Links />
+            <a href={p.cv} download="Okobia Faith Wenearizia.pdf">
+              <Download />
+              Download CV
+            </a>
+          </div>
+          <Sweep closing />
+          <div className="motto">Inform • Engage • Entertain</div>
         </footer>
       </main>
     </MotionConfig>

@@ -402,25 +402,374 @@ footer .motto {
   height: 15%;
   background: var(--ink);
 }
-@media (min-width: 780px) {
+/* Scale the brochure to its column, keeping each spread independent of viewport height. */
+main {
+  container-type: inline-size;
+  max-width: 510px;
+  gap: 9px;
+  --col: 1;
+}
+main > * {
+  font-size: calc(4.08cqw / var(--col));
+  overflow: clip;
+}
+.cover,
+footer {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 0.68;
+  width: 100%;
+  align-self: stretch;
+}
+footer {
+  aspect-ratio: 0.85;
+}
+section {
+  gap: 0.65em;
+  padding: 7.5% 6% 3%;
+}
+h2 {
+  font-size: 1.45em;
+  letter-spacing: -0.035em;
+  margin-bottom: 0.1em;
+}
+h2 span {
+  font-size: 1.06em;
+}
+h3 {
+  font-size: 1.23em;
+}
+.cover img {
+  height: 86%;
+  object-position: center 36%;
+}
+.cover h1 {
+  font: 700 9.25cqw/0.94 "Roboto Condensed";
+  letter-spacing: -0.025em;
+  bottom: 22.4%;
+}
+.cover h1 small {
+  letter-spacing: 0;
+}
+.cover .motto {
+  font-size: 4.55cqw;
+}
+.byline {
+  font-size: 2.95cqw;
+}
+.byline b {
+  font-size: 1.88em;
+  margin-bottom: 0.16em;
+}
+.byline .links {
+  padding-left: 3%;
+}
+.bio {
+  margin-right: -6%;
+  grid-template-columns: 56% 44%;
+  font-size: 0.98em;
+}
+.bio > div {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.65em;
+}
+.bio h3 {
+  margin-top: auto;
+}
+.bio img {
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  object-position: 43% 45%;
+}
+#about .box {
+  flex: none;
+  padding: 0.5em 1em;
+  background: linear-gradient(150deg, #eeeafa 40%, #d1c0ef 96%, #ffc212 96%);
+}
+#about .box > svg {
+  margin-inline: 1em;
+}
+#audio {
+  padding-inline: 7.5%;
+  gap: 0.38em;
+}
+#audio p {
+  margin: 0.35em 0;
+}
+.track {
+  padding: 0.48em 1.25em;
+  gap: 1.15em;
+}
+.track b {
+  line-height: 1.15;
+}
+.track small {
+  align-self: end;
+  font-weight: bold;
+}
+.bars {
+  height: 1.25em;
+  margin-top: 0.3em;
+  gap: 0.7%;
+  width: 92%;
+}
+.band {
+  margin-top: 0.45em;
+  padding: 0.6em;
+  font-size: 0.95em;
+}
+.band span {
+  border-left: 1px solid #ffffff50;
+  padding-left: 1em;
+}
+#programmes {
+  padding-inline: 4%;
+  gap: 0;
+}
+#programmes h2 {
+  margin: 0 0 1em 2%;
+}
+article {
+  padding: 0.6em 0.3em;
+  gap: 1.35em;
+}
+.logo {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  flex-basis: 34%;
+  padding: 0.25em;
+}
+.logo0 em {
+  font-size: 1.9em;
+  line-height: 0.8;
+}
+.logo0 strong {
+  color: #c81424;
+}
+.logo1 {
+  color: #d3006e;
+  font-size: 2.1em;
+}
+.logo2 {
+  background: linear-gradient(155deg, #080709 58%, #74171c);
+  color: #ffd87a;
+  font: bold 1.7em/0.95 "Roboto Condensed";
+}
+.logo3 {
+  font: italic bold 1.95em/1 "Roboto Condensed";
+  color: #64218c;
+}
+.logo3 em {
+  font-size: 0.52em;
+  color: #154ba9;
+}
+#digital,
+#experience,
+#education {
+  padding: 4.5% 5%;
+  gap: 0.75em;
+}
+#digital h2 {
+  font-size: 1.31em;
+}
+#digital p {
+  font-size: 0.94em;
+}
+.tiles {
+  flex: 0;
+  margin-top: 0.55em;
+}
+figure img {
+  aspect-ratio: 1.5;
+  height: auto;
+}
+figcaption {
+  padding: 0.28em 0;
+  font-size: 0.93em;
+}
+.job {
+  line-height: 1.19;
+  font-size: 0.97em;
+}
+.job b {
+  font-size: 1.12em;
+  margin-bottom: 0.25em;
+}
+.job li {
+  margin: 0.16em 0;
+  gap: 0.52em;
+}
+.job li:before {
+  content: "";
+  background: linear-gradient(135deg, #ad6704, #ffbe22);
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  margin-top: 0.31em;
+  flex: none;
+}
+.skills {
+  margin-top: auto;
+}
+.skills ul {
+  columns: 1;
+  font-size: 1em;
+  padding: 0.2em 1em;
+}
+.skills li {
+  margin: 0.04em 0;
+}
+.skills h3 {
+  padding: 0.2em 0.65em;
+}
+#education .box {
+  padding: 0.9em 1em;
+  gap: 0.8em;
+}
+#education .box svg:first-child:not(li svg) {
+  width: 2.9em;
+  height: 2.9em;
+  align-self: start;
+}
+#education .box > div {
+  padding-left: 0.8em;
+}
+blockquote {
+  position: relative;
+  background: linear-gradient(135deg, #22164f, #160b38);
+  color: white;
+  font: italic 700 1.2em/1.24 "Roboto Condensed";
+  text-align: center;
+  border-radius: 0.55em;
+  padding: 1em 0.5em 0.65em;
+  margin-top: 0.7em;
+}
+blockquote:before {
+  content: "“";
+  position: absolute;
+  top: -0.31em;
+  left: 45%;
+  font: bold 4em/1 Georgia;
+  color: var(--gold);
+}
+footer:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 15%;
+  background:
+    linear-gradient(#09061b 20%, #11082250 70%, #100b2a),
+    url("/media/desk.webp") center/cover;
+  filter: blur(5px);
+  z-index: -3;
+}
+footer:after {
+  content: "";
+  position: absolute;
+  inset: 0 0 15%;
+  background: url("/media/mic.webp") right center/auto 100% no-repeat;
+  mask-image: linear-gradient(90deg, transparent 59%, black 70%);
+  z-index: -2;
+}
+footer h2 {
+  margin: 11% 6%;
+  font-size: 12cqw;
+}
+footer .links {
+  position: static;
+  font-size: inherit;
+}
+.contactLinks {
+  position: absolute;
+  left: 6%;
+  bottom: 21%;
+  font-size: 4.1cqw;
+  text-shadow: 0 1px 5px black;
+}
+.contactLinks a {
+  display: flex;
+  gap: 0.7em;
+  align-items: center;
+  padding: 0.18em 0;
+}
+.contactLinks svg {
+  width: 1.24em;
+  height: 1.24em;
+}
+footer .sweep {
+  transform: scaleY(0.86);
+  transform-origin: bottom;
+}
+@media (min-width: 720px) {
   main {
-    max-width: 1120px;
-    grid-template-columns: 1fr 1fr;
-    padding: 14px;
-    gap: 14px;
+    --col: 2;
+    max-width: 1060px;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 8px;
   }
-  section {
-    font-size: clamp(16px, 1.69vw, 19px);
+}
+@media (min-width: 1240px) {
+  main {
+    --col: 4;
+    max-width: 1680px;
+    grid-template-columns: repeat(4, 1fr);
   }
-  .cover,
-  footer {
-    height: auto;
-    min-height: min(68vw, 790px);
-  }
-  h1 {
-    font-size: 9.6cqw;
+}
+#education .box {
+  font-size: 0.96em;
+  padding: 0.9em 0.7em;
+}
+#education .box > div {
+  padding-left: 0.65em;
+}
+#education li {
+  gap: 0.4em;
+}
+#education li:last-child {
+  margin-bottom: 0;
+}
+#education .box > svg {
+  flex-shrink: 0;
+}
+.job {
+  line-height: 1.28;
+}
+.skills li {
+  margin: 0.11em 0;
+}
+figure svg {
+  top: 61%;
+}
+footer .sweep {
+  height: 29%;
+  transform: none;
+}
+footer .motto {
+  font-weight: 400;
+}
+.contactLinks {
+  bottom: 30%;
+}
+.contactLinks a {
+  padding: 0.11em 0;
+}
+@media (max-width: 719px) {
+  #about,
+  #programmes,
+  #audio {
+    min-height: min(145vw, 740px);
   }
   .byline {
-    font-size: 3.45cqw;
+    font-size: 3.15cqw;
+  }
+  .contactLinks a {
+    min-height: 1.88em;
+  }
+  .cover {
+    max-height: max(125vw, 100svh);
   }
 }
